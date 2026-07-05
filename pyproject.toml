@@ -1,0 +1,84 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "guildhall"
+version = "0.1.0"
+description = "Assemble a guild of AI agents that self-builds a roster, self-runs a task DAG, and self-grows a memory of lessons — with zero API keys required to try it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Duc Nguyen" }]
+keywords = [
+    "ai-agents",
+    "multi-agent",
+    "orchestration",
+    "autonomous-agents",
+    "llm",
+    "agentic",
+    "workflow",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = [
+    "typer>=0.9",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Real LLM providers (offline EchoProvider needs nothing).
+llm = ["litellm>=1.40"]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4.0",
+    "mypy>=1.8",
+    "types-PyYAML>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/nguyenminhduc9988/guildhall"
+Repository = "https://github.com/nguyenminhduc9988/guildhall"
+Issues = "https://github.com/nguyenminhduc9988/guildhall/issues"
+
+[project.scripts]
+guild = "guildhall.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/guildhall"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4"]
+ignore = ["E501", "B008", "N818"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+files = ["src/guildhall"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
